@@ -30,6 +30,20 @@ Skill 名称：`pcb-design-preferences`，当前版本号以 [package.json](pack
 - 原理图、布局、布线和审查文档已经提供工程基线。它们用于组织工作，未标记为你的个人习惯。
 - 已收录 [AMS1117 案例](skills/pcb-design-preferences/examples/ams1117-5v-3v3.md)。它的排针、25 × 20mm 板框和 300mA 目标均属于该项目。
 
+## 安装与更新
+
+首次安装完整 Pi 包：
+
+```sh
+pi install git:github.com/XHTimmo/pcb-design-skill
+```
+
+从 v0.1.8 起，打开 Pi 时会在后台检查最新 GitHub Release。有新版时，界面会显示当前版本、最新版本和更新说明入口。使用启动提醒需要加载完整包；仅配置 `skills/` 目录会加载设计规范文档。
+
+- 通过上述命令安装的用户，在终端运行 `pi update git:github.com/XHTimmo/pcb-design-skill`。
+- 通过本地 Git 目录安装的用户，在该目录运行 `git pull --ff-only`。
+- 更新完成后，在已打开的 Pi 中执行 `/reload`。
+
 ## 在当前工作区使用
 
 工作区的 `.pi/settings.json` 已配置：
@@ -70,7 +84,7 @@ Pi 从项目 `.pi/` 目录解析这个相对路径，读取本工程的 `skills/
 2. 在 `preferences.md` 记录适用范围、规则级别、内容和来源；只有明确的长期要求才标记为“已确认”。
 3. 如规则改变执行方法，同步对应领域参考文档；只引用偏好 ID，不复制另一份数值。
 4. 记录例外和取舍。普通实现细节可以在已授权范围内处理，不因维护规范而增加逐项审批。
-5. 在 `CHANGELOG.md` 写明改动。只有在本工程说明之外正式发布新版本时，才需要按实际变更更新版本号；目前为本地维护工程。
+5. 在 `CHANGELOG.md` 写明改动。正式发布时同步更新 `package.json` 版本号，并建立同版本的稳定 GitHub Release（标签 `v主版本.次版本.修订号`），供启动提醒查询。
 6. 重新加载 Skill，并在下一次设计报告中说明相关偏好如何落实。
 
 明确的新要求可以直接记录。含义仍不清楚的反馈先保留原话和适用项目，避免自行扩大范围。
@@ -98,4 +112,4 @@ pcb-design-skill/
             └── assets/
 ```
 
-本工程当前仅包含文档和 Skill 声明，没有扩展代码、运行依赖或自动修改 EDA 的脚本。嘉立创EDA操作方法由工具 Skill 和目标版本的 API 文档提供。
+Pi 包包含设计规范文档及启动更新提醒扩展。嘉立创EDA操作方法由工具 Skill 和目标版本的 API 文档提供。
