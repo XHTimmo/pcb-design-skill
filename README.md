@@ -26,6 +26,7 @@ Skill 名称：`pcb-design-preferences`，当前版本号以 [package.json](pack
 - 已有设计默认在目标板卡上直接修改。迭代方式 `W-003` 见 [偏好清单](skills/pcb-design-preferences/references/preferences.md)，操作定位、文档关联和按板卡导出的检查方法见审查文档。
 - 已确认的接口贴边布局偏好 `PCB-001`、默认位号丝印清理偏好 `PCB-002`、丝印几何避让偏好 `PCB-003`、正交出线 `PCB-004`、整数器件坐标 `PCB-005`、相邻器件边缘对齐 `PCB-006` 见 [偏好清单](skills/pcb-design-preferences/references/preferences.md)，实施和检查方法见布局、布线与审查文档。
 - 已确认间距审查偏好 `PCB-007～PCB-009`：非预期连接铜对象留合理净距、过孔与丝印正净距退让、过孔避让测试面和探针操作区。同网络不免检，项目分别记录下限、布局目标与实测值；不从截图推断或设定跨项目固定毫米数，实施见 [clearances.md](skills/pcb-design-preferences/references/clearances.md)。
+- `PCB-011` 优先简化满足约束且长度不增加的走线，`PCB-012` 要求在最终铜形上检查电源和回流路径的局部缩颈。见[布线方法](skills/pcb-design-preferences/references/routing.md)和[审查要求](skills/pcb-design-preferences/references/review.md)。
 - 已确认导线转角偏好 `PCB-010`：PCB 各铜层走线不得直接直角拐弯，优先采用 45° 倒角或相切圆弧；仍须满足 `PCB-004` 的焊盘首段正交出线，不改变原理图、丝印或板框风格，实施与检查见布线及审查文档。
 - 原理图、布局、布线和审查文档已经提供工程基线。它们用于组织工作，未标记为你的个人习惯。
 - 已收录 [AMS1117 案例](skills/pcb-design-preferences/examples/ams1117-5v-3v3.md)。它的排针、25 × 20mm 板框和 300mA 目标均属于该项目。
