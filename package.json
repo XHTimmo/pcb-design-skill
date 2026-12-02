@@ -1,0 +1,10 @@
+{
+  "name": "pcb-design-preferences",
+  "version": "0.1.7",
+  "private": true,
+  "description": "Personal circuit and PCB design preferences maintained in this workspace",
+  "license": "UNLICENSED",
+  "pi": {
+    "skills": ["./skills"]
+  }
+}
